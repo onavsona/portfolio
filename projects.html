@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projects</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon.png">
+  <link rel="preload" href="fonts/big-shoulders-text-vf.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    @font-face {
+      font-family: 'Big Shoulders Text';
+      font-style: normal;
+      font-weight: 100 900; 
+      font-display: block;
+      src: url('fonts/big-shoulders-text-vf.woff2') format('woff2-variations'),
+          url('fonts/big-shoulders-text-vf.woff2') format('woff2');
+    }
+
+    :root {
+      --artboard-width: 1440;
+      --artboard-height: 1828;
+      --bg: #ececec;
+      --card: #2c2929;
+      --text: #f2f2f2;
+      --muted: #8f8f8f;
+      --dark: #2a2828;
+      --accent: #ff1b14;
+      --scale: 1;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      width: 100%;
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--dark);
+      font-family: "Big Shoulders Text", sans-serif;
+      overflow-x: hidden;
+    }
+
+    body {
+      overflow-y: auto;
+    }
+
+    .page {
+      width: 100%;
+      min-height: 100vh;
+      background: var(--bg);
+    }
+
+    .artboard-shell {
+      position: relative;
+      width: calc(var(--frame-width, 0) * 1px);
+      margin: 0 auto;
+      height: calc(var(--artboard-height) * 1px * var(--scale));
+    }
+
+    .artboard {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: calc(var(--artboard-width) * 1px);
+      height: calc(var(--artboard-height) * 1px);
+      transform-origin: top left;
+      transform: scale(var(--scale));
+      background: var(--bg);
+    }
+
+    .cancel-link,
+    .back-link,
+    .logo-wrap,
+    .card {
+      position: absolute;
+    }
+
+    .cancel-link {
+      right: 67px;
+      top: 29px;
+      width: 49px;
+      height: 43px;
+      z-index: 10;
+    }
+
+    .cancel-link img,
+    .back-link img,
+    .logo-wrap img,
+    .card picture,
+    .card img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      user-select: none;
+    }
+
+    .title {
+      position: absolute;
+      left: 430px;
+      top: 116px;
+      margin: 0;
+      color: var(--dark);
+      font-size: 186px;
+      line-height: 0.88;
+      font-weight: 700;
+      letter-spacing: 0;
+      z-index: 1;
+    }
+
+    .logo-wrap {
+      left: 607px;
+      top: 17px;
+      width: 149px;
+      height: 140px;
+      z-index: 2;
+    }
+
+    .card {
+      position: absolute;
+      overflow: hidden;
+      border-radius: 16px;
+      text-decoration: none;
+      background: var(--card);
+      transition: transform 0.18s ease;
+      z-index: 1;
+    }
+
+    .card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border: 4px solid transparent;
+      border-radius: 16px;
+      pointer-events: none;
+      transition: border-color 0.18s ease;
+      z-index: 2;
+    }
+
+    .card:hover::after,
+    .card:focus-visible::after {
+      border-color: var(--accent);
+    }
+
+    .card:focus-visible {
+      outline: none;
+    }
+
+    .card img {
+      object-fit: cover;
+    }
+
+    .card-socmedia {
+      left: 33px;
+      top: 392px;
+      width: 703px;
+      height: 714px;
+    }
+
+    .card-presentations {
+      left: 738px;
+      top: 392px;
+      width: 669px;
+      height: 525px;
+    }
+
+    .card-other {
+      left: 738px;
+      top: 919px;
+      width: 669px;
+      height: 187px;
+    }
+
+    .card-vara {
+      left: 33px;
+      top: 1108px;
+      width: 346px;
+      height: 346px;
+    }
+
+    .card-moscou {
+      left: 381px;
+      top: 1108px;
+      width: 512px;
+      height: 346px;
+    }
+
+    .card-reshape {
+      left: 895px;
+      top: 1108px;
+      width: 512px;
+      height: 346px;
+    }
+
+    .back-link {
+      left: 577px;
+      top: 1578px;
+      width: 286px;
+      height: 156px;
+      z-index: 1;
+    }
+
+    @media (max-width: 600px) {
+      :root {
+        --artboard-width: 402;
+        --artboard-height: 894;
+        --bg: #efefef;
+      }
+
+      .title {
+        left: 0;
+        top: 73px;
+        width: 402px;
+        font-size: 53px;
+        line-height: 0.9;
+        text-align: center;
+      }
+
+      .logo-wrap {
+        left: 165px;
+        top: 48px;
+        width: 43px;
+        height: 40px;
+      }
+
+      .cancel-link {
+        left: 348px;
+        top: 72px;
+        width: 24px;
+        height: 22px;
+      }
+
+      .card {
+        border-radius: 8px;
+      }
+
+      .card::after {
+        border-width: 2px;
+        border-radius: 8px;
+      }
+
+      .card-socmedia {
+        left: 25px;
+        top: 151px;
+        width: 353px;
+        height: 292px;
+      }
+
+      .card-presentations {
+        left: 25px;
+        top: 444px;
+        width: 171px;
+        height: 148px;
+      }
+
+      .card-vara {
+        left: 198px;
+        top: 444px;
+        width: 180px;
+        height: 148px;
+      }
+
+      .card-other {
+        left: 25px;
+        top: 593px;
+        width: 353px;
+        height: 74px;
+      }
+
+      .card-reshape {
+        left: 25px;
+        top: 668px;
+        width: 172px;
+        height: 141px;
+      }
+
+      .card-moscou {
+        left: 198px;
+        top: 668px;
+        width: 180px;
+        height: 141px;
+      }
+
+      .back-link {
+        left: 156px;
+        top: 823px;
+        width: 94px;
+        height: 52px;
+        bottom: 15px;
+      }
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="artboard-shell">
+      <section class="artboard" id="artboard" aria-label="Projects page">
+        <h1 class="title">Projects:</h1>
+
+        <div class="logo-wrap">
+          <img src="images/logo_revert.png" alt="" aria-hidden="true">
+        </div>
+
+        <a class="cancel-link" href="index.html" aria-label="Close and return to home">
+          <img src="images/cancel.png" alt="">
+          <span class="sr-only">Close</span>
+        </a>
+
+        <a class="card card-socmedia" href="socmedia.html" aria-label="Design for social media">
+          <picture>
+            <source media="(max-width: 600px)" srcset="images_mobile/socmedia_mobile.png">
+            <img src="images/socmedia.png" alt="">
+          </picture>
+        </a>
+
+        <a class="card card-presentations" href="presentations.html" aria-label="Presentations">
+          <picture>
+            <source media="(max-width: 600px)" srcset="images_mobile/presentations_mobile.png">
+            <img src="images/presentations.png" alt="">
+          </picture>
+        </a>
+
+        <a class="card card-other" href="other.html?from=projects" aria-label="Other projects">
+          <picture>
+            <source media="(max-width: 600px)" srcset="images_mobile/other_mobile.png">
+            <img src="images/other.png" alt="">
+          </picture>
+        </a>
+
+        <a class="card card-vara" href="vara.html" aria-label="Vara promotional materials">
+          <picture>
+            <source media="(max-width: 600px)" srcset="images_mobile/vara_mobile.png">
+            <img src="images/vara.png" alt="">
+          </picture>
+        </a>
+
+        <a class="card card-moscou" href="moscou.html" aria-label="Moscou en Francais">
+          <picture>
+            <source media="(max-width: 600px)" srcset="images_mobile/moscou_mobile.png">
+            <img src="images/moscou.png" alt="">
+          </picture>
+        </a>
+
+        <a class="card card-reshape" href="reshape.html" aria-label="Reshape case project">
+          <picture>
+            <source media="(max-width: 600px)" srcset="images_mobile/reshape_mobile.png">
+            <img src="images/reshape.png" alt="">
+          </picture>
+        </a>
+
+        <a class="back-link" href="index.html" aria-label="Back to home">
+          <img src="images/back_black.png" alt="">
+          <span class="sr-only">Back</span>
+        </a>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const MAIN_HEIGHT = 1089;
+
+      function fitWidth() {
+        const viewportWidth = document.documentElement.clientWidth;
+        const viewportHeight = window.innerHeight;
+        const artboardWidth = parseFloat(getComputedStyle(root).getPropertyValue("--artboard-width")) || 1440;
+        const isMobile = window.matchMedia("(max-width: 600px)").matches;
+        const scale = isMobile
+          ? viewportWidth / artboardWidth
+          : Math.min(viewportWidth / artboardWidth, viewportHeight / MAIN_HEIGHT);
+        const frameWidth = artboardWidth * scale;
+
+        root.style.setProperty("--scale", scale);
+        root.style.setProperty("--frame-width", frameWidth);
+      }
+
+      fitWidth();
+      window.addEventListener("resize", fitWidth);
+    })();
+  </script>
+</body>
+</html>

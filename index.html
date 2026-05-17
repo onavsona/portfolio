@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon.png">
+  <link rel="preload" href="fonts/big-shoulders-text-vf.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    @font-face {
+      font-family: 'Big Shoulders Text';
+      font-style: normal;
+      font-weight: 100 900; 
+      font-display: block;
+      src: url('fonts/big-shoulders-text-vf.woff2') format('woff2-variations'),
+          url('fonts/big-shoulders-text-vf.woff2') format('woff2');
+    }
+
+    :root {
+      --artboard-width: 1440;
+      --artboard-height: 1089;
+      --bg: #201f20;
+      --text: #f2f2f2;
+      --scale-width: 1440;
+      --scale-height: 1089;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--bg);
+      overflow: hidden;
+      font-family: "Big Shoulders Text", sans-serif;
+    }
+
+    body {
+      position: relative;
+    }
+
+    .viewport {
+      position: fixed;
+      inset: 0;
+      background: var(--bg);
+      overflow: hidden;
+    }
+
+    .artboard {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1440px;
+      height: 1089px;
+      transform-origin: top left;
+    }
+
+    .main-background,
+    .nav-link img,
+    .tg-link img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .main-background {
+      position: absolute;
+      left: 0;
+      top: 136px;
+      width: 1440px;
+      height: 690px;
+    }
+
+    .brand {
+      position: absolute;
+      left: 118px;
+      top: 35px;
+      margin: 0;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 67px;
+      line-height: 0.9;
+      font-weight: 700;
+      letter-spacing: 0;
+      white-space: nowrap;
+    }
+
+    .nav-link,
+    .tg-link {
+      position: absolute;
+      display: block;
+      text-decoration: none;
+    }
+
+    .about-link {
+      left: 672px;
+      top: 10px;
+      width: 238px;
+      height: 130px;
+    }
+
+    .projects-link {
+      left: 967px;
+      top: 36px;
+      width: 151px;
+      height: 65px;
+    }
+
+    .faq-link {
+      left: 1182px;
+      top: 16px;
+      width: 175px;
+      height: 130px;
+    }
+
+    .tg-link {
+      left: 571px;
+      top: 885px;
+      width: 293px;
+      height: 162px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @media (max-width: 600px) {
+      :root {
+        --artboard-width: 402;
+        --artboard-height: 874;
+        --bg: #1e1e1e;
+        --scale-width: 402;
+        --scale-height: 874;
+      }
+
+      .artboard {
+        width: 402px;
+        height: 874px;
+      }
+
+      html,
+      body {
+        height: auto;
+        min-height: 100%;
+        overflow-x: hidden;
+        overflow-y: auto;
+      }
+
+      .viewport {
+        position: relative;
+        min-height: 874px;
+        overflow: visible;
+      }
+
+      .main-background {
+        left: 0;
+        top: 339px;
+        width: 402px;
+        height: 193px;
+        opacity: 1;
+      }
+
+      .brand {
+        left: 129px;
+        top: 73px;
+        font-size: 38px;
+        line-height: 0.9;
+      }
+
+      .about-link {
+        left: 19px;
+        top: 136px;
+        width: 108px;
+        height: 59px;
+      }
+
+      .projects-link {
+        left: 181px;
+        top: 148px;
+        width: 73px;
+        height: 31px;
+      }
+
+      .faq-link {
+        left: 309px;
+        top: 140px;
+        width: 68px;
+        height: 51px;
+      }
+
+      .tg-link {
+        left: 126px;
+        top: 709px;
+        width: 158px;
+        height: 87px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="viewport">
+    <main class="artboard" id="artboard" aria-label="Portfolio landing page">
+      <img class="main-background" src="images/main.png" alt="" aria-hidden="true">
+
+      <a class="brand" href="index.html">@thesoloist:</a>
+
+      <a class="nav-link about-link" href="about.html" aria-label="about me">
+        <img src="images/about.png" alt="">
+      </a>
+
+      <a class="nav-link projects-link" href="projects.html" aria-label="projects">
+        <img src="images/projects.png" alt="">
+      </a>
+
+      <a class="nav-link faq-link" href="faq.html" aria-label="faq">
+        <img src="images/faq.png" alt="">
+      </a>
+
+      <a class="tg-link" href="https://t.me/thesoloist" aria-label="tg me">
+        <img src="images/futer.png" alt="">
+        <span class="sr-only">tg me</span>
+      </a>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const artboard = document.getElementById("artboard");
+      const root = document.documentElement;
+
+      function fitArtboard() {
+        const viewportWidth = window.innerWidth;
+        const viewportHeight = window.innerHeight;
+        const styles = getComputedStyle(root);
+        const width = parseFloat(styles.getPropertyValue("--scale-width")) || 1440;
+        const height = parseFloat(styles.getPropertyValue("--scale-height")) || 1089;
+        const isMobile = window.matchMedia("(max-width: 600px)").matches;
+        const scale = isMobile ? viewportWidth / width : Math.min(viewportWidth / width, viewportHeight / height);
+        const scaledWidth = width * scale;
+        const scaledHeight = height * scale;
+        const offsetX = (viewportWidth - scaledWidth) / 2;
+        const offsetY = isMobile ? 0 : (viewportHeight - scaledHeight) / 2;
+
+        artboard.style.transform = `translate(${offsetX}px, ${offsetY}px) scale(${scale})`;
+        artboard.parentElement.style.height = isMobile ? `${scaledHeight}px` : "";
+      }
+
+      fitArtboard();
+      window.addEventListener("resize", fitArtboard);
+    })();
+  </script>
+</body>
+</html>

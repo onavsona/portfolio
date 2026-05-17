@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FAQ</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon.png">
+  <link rel="preload" href="fonts/big-shoulders-text-vf.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    @font-face {
+      font-family: 'Big Shoulders Text';
+      font-style: normal;
+      font-weight: 100 900; 
+      font-display: block;
+      src: url('fonts/big-shoulders-text-vf.woff2') format('woff2-variations'),
+          url('fonts/big-shoulders-text-vf.woff2') format('woff2');
+    }
+
+    :root {
+      --artboard-width: 1440;
+      --artboard-height: 1731;
+      --bg: #292626;
+      --text: #f2f2f2;
+      --muted: #464243;
+      --scale: 1;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      width: 100%;
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Big Shoulders Text", sans-serif;
+      overflow-x: hidden;
+    }
+
+    body {
+      overflow-y: auto;
+    }
+
+    .page {
+      width: 100%;
+      min-height: 100vh;
+      background: var(--bg);
+    }
+
+    .artboard-shell {
+      position: relative;
+      width: calc(var(--frame-width, 0) * 1px);
+      margin: 0 auto;
+      height: calc(var(--artboard-height) * 1px * var(--scale));
+    }
+
+    .artboard {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: calc(var(--artboard-width) * 1px);
+      height: calc(var(--artboard-height) * 1px);
+      transform-origin: top left;
+      transform: scale(var(--scale));
+      background: var(--bg);
+    }
+
+    .logo-wrap,
+    .star-one-wrap,
+    .star-two-wrap,
+    .cancel-link,
+    .back-link {
+      position: absolute;
+    }
+
+    .logo-wrap {
+      left: 786px;
+      top: 42px;
+      width: 254px;
+      height: 240px;
+      z-index: 1;
+    }
+
+    .logo-wrap img,
+    .star-one-wrap img,
+    .star-two-wrap picture,
+    .star-two-wrap img,
+    .cancel-link img,
+    .back-link img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      user-select: none;
+    }
+
+    .cancel-link {
+      right: 67px;
+      top: 29px;
+      width: 49px;
+      height: 43px;
+    }
+
+    .title {
+      position: absolute;
+      left: 417px;
+      top: 50px;
+      margin: 0;
+      font-size: 197px;
+      line-height: 0.9;
+      font-weight: 700;
+      letter-spacing: 0;
+      white-space: nowrap;
+      z-index: 1;
+    }
+
+    .label {
+      position: absolute;
+      left: 181px;
+      margin: 0;
+      font-size: 103px;
+      line-height: 0.92;
+      font-weight: 500;
+      letter-spacing: 0;
+      white-space: nowrap;
+      z-index: 1;
+    }
+
+    .label-format {
+      top: 640px;
+    }
+
+    .label-payment {
+      top: 981px;
+    }
+
+    .star-one-wrap {
+      left: 402px;
+      top: 562px;
+      width: 329px;
+      height: 274px;
+      z-index: 0;
+    }
+
+    .format-text {
+      position: absolute;
+      left: 866px;
+      top: 625px;
+      margin: 0;
+      font-size: 58px;
+      line-height: 0.95;
+      font-weight: 500;
+      letter-spacing: 0;
+      white-space: nowrap;
+      z-index: 1;
+    }
+
+    .format-note {
+      position: absolute;
+      left: 867px;
+      top: 699px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 41px;
+      line-height: 0.92;
+      font-weight: 400;
+      letter-spacing: 0;
+      white-space: nowrap;
+      z-index: 1;
+    }
+
+    .star-two-wrap {
+      left: 734px;
+      top: 923px;
+      width: 360px;
+      height: 300px;
+      z-index: 0;
+    }
+
+    .payment-text {
+      position: absolute;
+      left: 866px;
+      top: 977px;
+      margin: 0;
+      font-size: 58px;
+      line-height: 0.95;
+      font-weight: 500;
+      letter-spacing: 0;
+      max-width: 560px;
+      z-index: 1;
+    }
+
+    .back-link {
+      left: 577px;
+      top: 1458px;
+      width: 286px;
+      height: 156px;
+    }
+
+    @media (max-width: 600px) {
+      :root {
+        --artboard-width: 402;
+        --artboard-height: 874;
+        --bg: #272626;
+      }
+
+      .title {
+        left: 143px;
+        top: 71px;
+        font-size: 45px;
+        text-align: center;
+      }
+
+      .logo-wrap {
+        left: 233px;
+        top: 63px;
+        width: 58px;
+        height: 55px;
+      }
+
+      .cancel-link {
+        left: 348px;
+        top: 72px;
+        width: 24px;
+        height: 22px;
+      }
+
+      .label {
+        left: 63px;
+        font-size: 55px;
+        line-height: 0.92;
+        width: 276px;
+        text-align: center;
+      }
+
+      .label-format {
+        top: 243px;
+      }
+
+      .label-payment {
+        left: 63px;
+        top: 482px;
+      }
+
+      .star-one-wrap {
+        left: -67px;
+        top: 199px;
+        width: 202px;
+        height: 168px;
+      }
+
+      .format-text {
+        left: 63px;
+        top: 338px;
+        width: 276px;
+        font-size: 25px;
+        line-height: 1;
+        text-align: center;
+      }
+
+      .format-note {
+        left: 63px;
+        top: 378px;
+        width: 276px;
+        font-size: 17px;
+        text-align: center;
+      }
+
+      .star-two-wrap {
+        left: 265px;
+        top: 507px;
+        width: 140px;
+        height: 180px;
+      }
+
+      .payment-text {
+        left: 63px;
+        top: 575px;
+        width: 276px;
+        max-width: 276px;
+        text-align: center;
+        font-size: 26px;
+        line-height: 1.05;
+      }
+
+      .back-link {
+        left: 156px;
+        top: 787px;
+        width: 94px;
+        height: 52px;
+      }
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="artboard-shell">
+      <section class="artboard" id="artboard" aria-label="FAQ page">
+        <h1 class="title">//faq</h1>
+
+        <div class="logo-wrap">
+          <img src="images/logo_right.png" alt="" aria-hidden="true">
+        </div>
+
+        <a class="cancel-link" href="index.html" aria-label="Close and return to home">
+          <img src="images/cancel.png" alt="">
+          <span class="sr-only">Close</span>
+        </a>
+
+        <h2 class="label label-format">WORK FORMAT</h2>
+        <div class="star-one-wrap">
+          <img src="images/p3_star1.png" alt="" aria-hidden="true">
+        </div>
+        <p class="format-text">project work // full-time</p>
+        <p class="format-note">remotely</p>
+
+        <h2 class="label label-payment">PAYMENT</h2>
+        <div class="star-two-wrap">
+          <picture>
+            <source media="(max-width: 600px)" srcset="images_mobile/p3_star2_mobile.png">
+            <img src="images/p3_star2.png" alt="" aria-hidden="true">
+          </picture>
+        </div>
+        <p class="payment-text">discussed depending<br>on the project</p>
+
+        <a class="back-link" href="index.html" aria-label="Back to home">
+          <img src="images/back.png" alt="">
+          <span class="sr-only">Back</span>
+        </a>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const MAIN_HEIGHT = 1089;
+
+      function fitWidth() {
+        const viewportWidth = document.documentElement.clientWidth;
+        const viewportHeight = window.innerHeight;
+        const artboardWidth = parseFloat(getComputedStyle(root).getPropertyValue("--artboard-width")) || 1440;
+        const isMobile = window.matchMedia("(max-width: 600px)").matches;
+        const scale = isMobile
+          ? viewportWidth / artboardWidth
+          : Math.min(viewportWidth / artboardWidth, viewportHeight / MAIN_HEIGHT);
+        const frameWidth = artboardWidth * scale;
+
+        root.style.setProperty("--scale", scale);
+        root.style.setProperty("--frame-width", frameWidth);
+      }
+
+      fitWidth();
+      window.addEventListener("resize", fitWidth);
+    })();
+  </script>
+</body>
+</html>

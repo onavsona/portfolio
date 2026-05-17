@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Me</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon.png">
+  <link rel="preload" href="fonts/big-shoulders-text-vf.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    @font-face {
+      font-family: 'Big Shoulders Text';
+      font-style: normal;
+      font-weight: 100 900; 
+      font-display: block;
+      src: url('fonts/big-shoulders-text-vf.woff2') format('woff2-variations'),
+          url('fonts/big-shoulders-text-vf.woff2') format('woff2');
+    }
+
+    :root {
+      --artboard-width: 1440;
+      --artboard-height: 3183;
+      --bg: #292626;
+      --text: #f2f2f2;
+      --muted: #464243;
+      --line: #d9d9d9;
+      --scale: 1;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      width: 100%;
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Big Shoulders Text", sans-serif;
+      overflow-x: hidden;
+      /* Отключаем автоматическую подстройку под размер, которая делает заголовки толще */
+      font-optical-sizing: none; 
+      
+      /* Убираем лишнюю жирность в браузерах на Mac и iOS */
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      overflow-y: auto;
+    }
+
+    .page {
+      position: relative;
+      width: 100%;
+      min-height: 100vh;
+      background: var(--bg);
+    }
+
+    .artboard-shell {
+      position: relative;
+      width: calc(var(--frame-width, 0) * 1px);
+      margin: 0 auto;
+      height: calc(var(--artboard-height) * 1px * var(--scale));
+    }
+
+    .artboard {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: calc(var(--artboard-width) * 1px);
+      height: calc(var(--artboard-height) * 1px);
+      transform-origin: top left;
+      transform: scale(var(--scale));
+      background: var(--bg);
+    }
+
+    .logo,
+    .planet,
+    .star,
+    .portrait,
+    .back-link img,
+    .cancel-link img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      user-select: none;
+    }
+
+    .logo-wrap,
+    .planet-wrap,
+    .cancel-link,
+    .back-link,
+    .portrait-wrap {
+      position: absolute;
+    }
+
+    .logo-wrap {
+      left: 114px;
+      top: 26px;
+      width: 214px;
+      height: 202px;
+    }
+
+    .cancel-link {
+      right: 67px;
+      top: 29px;
+      width: 49px;
+      height: 43px;
+    }
+
+    .name {
+      position: absolute;
+      left: 367px;
+      top: 84px;
+      margin: 0;
+      font-size: 112px;
+      line-height: 0.92;
+      font-weight: 700;
+      letter-spacing: 0;
+      white-space: nowrap;
+    }
+
+    .role {
+      position: absolute;
+      left: 367px;
+      top: 250px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 84px;
+      line-height: 0.88;
+      font-weight: 500;
+      letter-spacing: 0;
+      white-space: nowrap;
+    }
+
+    .planet-wrap {
+      left: 880px;
+      top: 219px;
+      width: 233px;
+      height: 134px;
+    }
+
+    .section-label {
+      position: absolute;
+      left: 117px;
+      margin: 0;
+      font-size: 57px;
+      line-height: 0.95;
+      font-weight: 500;
+      letter-spacing: 0;
+    }
+
+    .label-history { top: 434px; }
+    .label-education { top: 1416px; }
+    .label-skills { top: 2079px; }
+
+    .section-line {
+      position: absolute;
+      left: 118px;
+      width: 1205px;
+      height: 1px;
+      background: rgba(242, 242, 242, 0.85);
+    }
+
+    .line-one { top: 769px; }
+    .line-two { top: 1307px; }
+    .line-three { top: 1886px; }
+
+    .job,
+    .education-block,
+    .skills-block {
+      position: absolute;
+      left: 612px;
+      width: 710px;
+    }
+
+    .job-one { top: 433px; }
+    .job-two { top: 842px; }
+    .edu-one { top: 1413px; }
+    .edu-two { top: 1658px; }
+    .skills-block { top: 2074px; }
+
+    .entry-title {
+      position: relative;
+      display: inline-block;
+      margin: 0;
+      font-size: 60px;
+      line-height: 0.95;
+      font-weight: 700;
+      letter-spacing: 0;
+      white-space: nowrap;
+    }
+
+    .entry-title.with-star {
+      padding-right: 86px;
+    }
+
+    .entry-title.with-star .star-wrap {
+      position: absolute;
+      right: 0;
+      top: 10px;
+      width: 79px;
+      height: 61px;
+    }
+
+    .entry-subtitle {
+      margin: 18px 0 0;
+      font-size: 48px;
+      line-height: 0.94;
+      font-weight: 500;
+    }
+
+    .entry-body,
+    .skills-text {
+      margin: 12px 0 0;
+      font-size: 34px;
+      line-height: 1.18;
+      font-weight: 400;
+      letter-spacing: 0;
+    }
+
+    .entry-body ul {
+      margin: 4px 0 0 22px;
+      padding-left: 30px;
+    }
+
+    .entry-body li {
+      margin: 4px 0;
+      padding-left: 10px;
+    }
+
+    .period {
+      margin: 18px 0 0;
+      color: var(--muted);
+      font-size: 32px;
+      line-height: 1.05;
+      font-weight: 400;
+    }
+
+    .education-block .entry-title {
+      font-size: 58px;
+    }
+
+    .education-block .entry-subtitle {
+      font-size: 51px;
+      line-height: 0.98;
+    }
+
+    .skills-text {
+      margin-top: 2px;
+      font-size: 62px;
+      line-height: 0.98;
+      font-weight: 500;
+    }
+
+    .portrait-wrap {
+      left: 307px;
+      top: 2284px;
+      width: 827px;
+      height: 769px;
+    }
+
+    .back-link {
+      left: 577px;
+      top: 2981px;
+      width: 286px;
+      height: 156px;
+    }
+
+    @media (max-width: 600px) {
+      :root {
+        --artboard-width: 402;
+        --artboard-height: 986;
+        --bg: #272626;
+        --text: #f2f2f2;
+        --muted: #464243;
+      }
+
+      .logo-wrap {
+        left: 36px;
+        top: 104px;
+        width: 67px;
+        height: 63px;
+      }
+
+      .cancel-link {
+        left: 348px;
+        top: 64px;
+        width: 24px;
+        height: 22px;
+      }
+
+      .name {
+        left: 109px;
+        top: 115px;
+        font-size: 31px;
+        line-height: 0.95;
+      }
+
+      .role {
+        left: 109px;
+        top: 157px;
+        font-size: 26px;
+        line-height: 0.95;
+      }
+
+      .planet-wrap {
+        left: 265px;
+        top: 147px;
+        width: 62px;
+        height: 36px;
+      }
+
+      .section-label {
+        left: 28px;
+        font-size: 16px;
+        line-height: 1;
+      }
+
+      .label-history { top: 235px; }
+      .label-education { top: 514px; }
+      .label-skills { top: 687px; }
+
+      .section-line {
+        left: 28px;
+        width: 344px;
+      }
+
+      .line-one { top: 329px; }
+      .line-two { top: 483px; }
+      .line-three { top: 648px; }
+
+      .job,
+      .education-block,
+      .skills-block {
+        left: 169px;
+        width: 196px;
+      }
+
+      .job-one { top: 234px; }
+      .job-two { top: 348px; }
+      .edu-one { top: 514px; }
+      .edu-two { top: 580px; }
+      .skills-block { top: 689px; }
+
+      .entry-title {
+        font-size: 14px;
+        line-height: 0.98;
+      }
+
+      .entry-title.with-star {
+        padding-right: 22px;
+      }
+
+      .entry-title.with-star .star-wrap {
+        right: -2px;
+        top: 1px;
+        width: 20px;
+        height: 15px;
+      }
+
+      .entry-subtitle {
+        margin-top: 3px;
+        font-size: 13px;
+        line-height: 1;
+      }
+
+      .entry-body,
+      .skills-text {
+        margin-top: 2px;
+        font-size: 8px;
+        line-height: 1.22;
+      }
+
+      .entry-body ul {
+        margin-top: 1px;
+        padding-left: 10px;
+      }
+
+      .entry-body li {
+        margin: 0;
+        padding-left: 2px;
+      }
+
+      .period {
+        margin-top: 3px;
+        font-size: 8px;
+        line-height: 1;
+      }
+
+      .education-block .entry-title {
+        font-size: 14px;
+      }
+
+      .education-block .entry-subtitle {
+        font-size: 13px;
+      }
+
+      .skills-text {
+        font-size: 13px;
+        line-height: 1.08;
+      }
+
+      .portrait-wrap {
+        left: 151px;
+        top: 746px;
+        width: 113px;
+        height: 126px;
+      }
+
+      .back-link {
+        left: 156px;
+        top: 913px;
+        width: 94px;
+        height: 52px;
+      }
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="artboard-shell" id="artboard-shell">
+      <section class="artboard" id="artboard" aria-label="About page">
+        <div class="logo-wrap">
+          <img class="logo" src="images/logo.png" alt="" aria-hidden="true">
+        </div>
+
+        <a class="cancel-link" href="index.html" aria-label="Close and return to home">
+          <img src="images/cancel.png" alt="">
+          <span class="sr-only">Close</span>
+        </a>
+
+        <h1 class="name">Anastasiya Shayderova:</h1>
+        <p class="role">graphic designer.</p>
+
+        <div class="planet-wrap">
+          <img class="planet" src="images/planet.png" alt="" aria-hidden="true">
+        </div>
+
+        <h2 class="section-label label-history">Employment History</h2>
+
+        <section class="job job-one" aria-label="Twelve Mates Agency">
+          <h3 class="entry-title with-star">
+            TWELVE (12) MATES AGENCY
+            <span class="star-wrap">
+              <img class="star" src="images/star.png" alt="" aria-hidden="true">
+            </span>
+          </h3>
+          <p class="entry-subtitle">Position: Graphic Designer</p>
+          <div class="entry-body">
+            <strong>Action:</strong> creating for social media designing
+            <ul>
+              <li>preparing layouts for print</li>
+              <li>prepare and visually design presentations</li>
+            </ul>
+          </div>
+          <p class="period">Period: August 2024 - December 2025 Russian Federation</p>
+        </section>
+
+        <div class="section-line line-one" aria-hidden="true"></div>
+
+        <section class="job job-two" aria-label="Reshape">
+          <h3 class="entry-title with-star">
+            RESHAPE
+            <span class="star-wrap">
+              <img class="star" src="images/star.png" alt="" aria-hidden="true">
+            </span>
+          </h3>
+          <p class="entry-subtitle">Position: Communication Graphic Designer</p>
+          <div class="entry-body">
+            <strong>Action:</strong> develop design layouts for social media and print: corporate branded materials, internal announcements, etc.
+            <ul>
+              <li>create and adapt designs for email newsletters</li>
+              <li>prepare and visually design presentations</li>
+              <li>perform a full cycle of layout for corporate materials</li>
+              <li>maintain and develop visual standards for the brand book</li>
+            </ul>
+          </div>
+          <p class="period">Period: December 2025 - Present Moscow, Russian Federation</p>
+        </section>
+
+        <div class="section-line line-two" aria-hidden="true"></div>
+
+        <h2 class="section-label label-education">Education</h2>
+
+        <section class="education-block edu-one" aria-label="NCFU">
+          <h3 class="entry-title">NCFU</h3>
+          <p class="entry-subtitle">Faculty of Philology. Bachelor</p>
+          <p class="period">Period: September 2016 - July 2020 Stavropol, Russian Federation</p>
+        </section>
+
+        <section class="education-block edu-two" aria-label="Netology">
+          <h3 class="entry-title">NETOLOGY</h3>
+          <p class="entry-subtitle">Graphic Design Course</p>
+          <p class="period">Period: May 2024 - September 2024, Moscow, Russian Federation</p>
+        </section>
+
+        <div class="section-line line-three" aria-hidden="true"></div>
+
+        <h2 class="section-label label-skills">Skills</h2>
+
+        <section class="skills-block" aria-label="Skills list">
+          <p class="skills-text">Adobe Illustrator, Adobe Photoshop,<br>Figma, AI assistants</p>
+        </section>
+
+        <div class="portrait-wrap">
+          <img class="portrait" src="images/me.png" alt="" aria-hidden="true">
+        </div>
+
+        <a class="back-link" href="index.html" aria-label="Back to home">
+          <img src="images/back.png" alt="">
+          <span class="sr-only">Back</span>
+        </a>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const MAIN_HEIGHT = 1089;
+
+      function fitWidth() {
+        const viewportWidth = document.documentElement.clientWidth;
+        const viewportHeight = window.innerHeight;
+        const artboardWidth = parseFloat(getComputedStyle(root).getPropertyValue("--artboard-width")) || 1440;
+        const isMobile = window.matchMedia("(max-width: 600px)").matches;
+        const scale = isMobile
+          ? viewportWidth / artboardWidth
+          : Math.min(viewportWidth / artboardWidth, viewportHeight / MAIN_HEIGHT);
+        const frameWidth = artboardWidth * scale;
+
+        root.style.setProperty("--scale", scale);
+        root.style.setProperty("--frame-width", frameWidth);
+      }
+
+      fitWidth();
+      window.addEventListener("resize", fitWidth);
+    })();
+  </script>
+</body>
+</html>
